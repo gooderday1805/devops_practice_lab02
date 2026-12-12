@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+cloudformation/packaged.yaml
+taskcat_outputs/
+*.pem
+.env
