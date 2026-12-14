@@ -33,6 +33,7 @@ module "security_groups" {
 
   name       = var.name
   vpc_id     = module.vpc.vpc_id
+  vpc_cidr   = var.vpc_cidr
   my_ip_cidr = var.my_ip_cidr
 }
 
