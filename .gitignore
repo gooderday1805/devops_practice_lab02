@@ -6,4 +6,4 @@
 cloudformation/packaged.yaml
 taskcat_outputs/
 *.pem
-.env
+.envcheckov_ketqua.txt
