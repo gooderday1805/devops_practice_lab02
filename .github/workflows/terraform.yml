@@ -22,8 +22,9 @@ jobs:
 
       - name: Cai Terraform
         run: |
+          cd /tmp
           curl -sSLo tf.zip "https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip"
-          unzip -q tf.zip
+          unzip -o -q tf.zip
           sudo mv terraform /usr/local/bin/
           terraform version
 
