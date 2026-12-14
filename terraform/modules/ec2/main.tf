@@ -10,20 +10,19 @@ data "aws_ami" "al2023" {
 }
 
 # (1) EC2 public - bastion
+# Khong can associate_public_ip_address: public subnet da tu cap IP public
 resource "aws_instance" "public" {
+  #checkov:skip=CKV2_AWS_41:May khong goi dich vu AWS nao nen khong can IAM role
   ami                    = data.aws_ami.al2023.id
   instance_type          = var.instance_type
   subnet_id              = var.public_subnet_id
   vpc_security_group_ids = [var.public_sg_id]
   key_name               = var.key_name
+  ebs_optimized          = true
 
-  ebs_optimized               = true
-  
-  #checkov:skip=CKV_AWS_130:Public subnet can IP public cho bastion, dung thiet ke
-  associate_public_ip_address = true
-
-  #  Default log 5 phút 1 lần -> Tốn phí nhưng ít -> 1 phút Log 1 lần
+  # Mac dinh 5 phut ghi so lieu 1 lan; bat detailed monitoring = 1 phut (phi rat nho)
   monitoring = true
+
   root_block_device {
     encrypted = true
   }
@@ -38,17 +37,18 @@ resource "aws_instance" "public" {
 
 # (2) EC2 private - khong co IP public
 resource "aws_instance" "private" {
-  ami                    = data.aws_ami.al2023.id
-  instance_type          = var.instance_type
-  subnet_id              = var.private_subnet_id
-  vpc_security_group_ids = [var.private_sg_id]
-  key_name               = var.key_name
-
+  #checkov:skip=CKV2_AWS_41:May khong goi dich vu AWS nao nen khong can IAM role
+  ami                         = data.aws_ami.al2023.id
+  instance_type               = var.instance_type
+  subnet_id                   = var.private_subnet_id
+  vpc_security_group_ids      = [var.private_sg_id]
+  key_name                    = var.key_name
   associate_public_ip_address = false
   ebs_optimized               = true
 
-  #  Default log 5 phút 1 lần -> Tốn phí nhưng ít -> 1 phút Log 1 lần
+  # Mac dinh 5 phut ghi so lieu 1 lan; bat detailed monitoring = 1 phut (phi rat nho)
   monitoring = true
+
   root_block_device {
     encrypted = true
   }
