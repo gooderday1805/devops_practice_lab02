@@ -46,5 +46,5 @@ jobs:
       - name: Checkov
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install --quiet checkov
+          .venv/bin/pip install --quiet checkov==3.2.477
           .venv/bin/checkov -d terraform/ --framework terraform --compact --quiet

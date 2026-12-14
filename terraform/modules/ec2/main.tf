@@ -18,6 +18,8 @@ resource "aws_instance" "public" {
   key_name               = var.key_name
 
   ebs_optimized               = true
+  
+  #checkov:skip=CKV_AWS_130:Public subnet can IP public cho bastion, dung thiet ke
   associate_public_ip_address = true
 
   #  Default log 5 phút 1 lần -> Tốn phí nhưng ít -> 1 phút Log 1 lần
