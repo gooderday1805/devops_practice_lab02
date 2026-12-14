@@ -1,0 +1,49 @@
+name: Terraform CI
+
+on:
+  push:
+    branches: [master]
+    paths: ["terraform/**", ".github/workflows/terraform.yml"]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+env:
+  TF_VERSION: "1.17.3
+
+jobs:
+  check:
+    name: fmt, validate, Checkov
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Lay code
+        uses: actions/checkout@v4
+
+      - name: Cai Terraform
+        run: |
+          curl -sSLo tf.zip "https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip"
+          unzip -q tf.zip
+          sudo mv terraform /usr/local/bin/
+          terraform version
+
+      - name: terraform fmt
+        run: |
+          cd terraform
+          terraform fmt -check -recursive
+
+      - name: terraform init
+        run: |
+          cd terraform
+          terraform init -backend=false
+
+      - name: terraform validate
+        run: |
+          cd terraform
+          terraform validate
+
+      - name: Checkov
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet checkov
+          .venv/bin/checkov -d terraform/ --framework terraform --compact --quiet
